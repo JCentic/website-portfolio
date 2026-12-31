@@ -12,17 +12,22 @@
           I'm still adding my certifications here.
         </p>
 
-        <dl v-else>
-          <div v-for="item in certifications" :key="item.name" class="about-row">
-            <dt class="about-label">{{ item.date }}</dt>
-            <dd class="about-value">
-              {{ item.name }}, {{ item.issuer }}
-              <a v-if="item.verifyUrl" :href="item.verifyUrl" target="_blank" rel="noopener noreferrer" class="about-more">
-                Verify ↗
-              </a>
-            </dd>
-          </div>
-        </dl>
+        <ul v-else class="badge-grid">
+          <li v-for="item in certifications" :key="item.name">
+            <component
+              :is="item.verifyUrl ? 'a' : 'div'"
+              :href="item.verifyUrl"
+              :target="item.verifyUrl ? '_blank' : undefined"
+              :rel="item.verifyUrl ? 'noopener noreferrer' : undefined"
+              class="badge-card"
+            >
+              <img v-if="item.image" :src="item.image" alt="" width="144" height="144" class="badge-image" />
+              <span class="badge-name">{{ item.name }}</span>
+              <span class="badge-meta">{{ item.issuer }} · {{ item.date }}</span>
+              <span v-if="item.verifyUrl" class="badge-verify">Verify ↗</span>
+            </component>
+          </li>
+        </ul>
 
       </div>
     </div>

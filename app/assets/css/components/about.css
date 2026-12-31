@@ -105,11 +105,56 @@
   }
 }
 
-/* Certifications: the Verify link is 44px tall, so center the date against it */
-.about.is-page .about-row {
-  @apply sm:items-center;
+/* Certification badge cards: kept light in both themes so the badges stand out */
+.badge-grid {
+  @apply grid gap-3 sm:grid-cols-2;
 }
 
-.about.is-page .about-value .about-more {
-  @apply ml-3;
+.badge-grid > li {
+  @apply flex;
+}
+
+.badge-card {
+  @apply flex w-full flex-col items-center rounded-lg border border-zinc-200 bg-white p-6 text-center dark:border-zinc-100 dark:bg-zinc-100 transition-[border-color,transform] duration-150 ease-out;
+}
+
+.badge-image {
+  @apply mb-4 h-36 w-36 object-contain;
+}
+
+.badge-name {
+  @apply text-sm font-semibold text-zinc-900;
+}
+
+.badge-meta {
+  @apply mt-1 font-mono text-xs text-zinc-600;
+}
+
+.badge-verify {
+  @apply mt-auto pt-4 font-mono text-sm text-zinc-900 underline-offset-4;
+}
+
+a.badge-card:active {
+  transform: scale(0.98);
+}
+
+a.badge-card:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.badge-card:hover {
+    @apply border-zinc-900 dark:border-zinc-400;
+    transform: translateY(-2px);
+  }
+
+  a.badge-card:hover .badge-verify {
+    @apply underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.badge-card {
+    transform: none !important;
+  }
 }

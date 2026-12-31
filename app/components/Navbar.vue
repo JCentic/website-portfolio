@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useTheme } from '~/composables/useTheme'
 
-const { isDark, toggleTheme } = useTheme()
+const { mode, setMode } = useTheme()
 const route = useRoute()
 const active = computed(() => {
   if (route.path.startsWith('/projects')) return 'projects'
@@ -24,12 +24,16 @@ const links = [
 const groups = [links.slice(0, 4), links.slice(4)]
 
 const themes = [
-  { dark: false, label: 'Light mode', icon: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z' },
-  { dark: true, label: 'Dark mode', icon: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z' }
-]
+  { id: 'system', label: 'Match device theme', icon: 'M9 17v4m6-4v4m-8 0h10M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
+  { id: 'light', label: 'Light mode', icon: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z' },
+  { id: 'dark', label: 'Dark mode', icon: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z' }
+] as const
 
-const setTheme = (dark: boolean) => {
-  if (dark !== isDark.value) toggleTheme()
+// The phone bar has room for one button, so it steps through the three modes
+const current = computed(() => themes.find(theme => theme.id === mode.value) ?? themes[0])
+const nextMode = () => {
+  const index = themes.findIndex(theme => theme.id === mode.value)
+  setMode(themes[(index + 1) % themes.length]!.id)
 }
 </script>
 
@@ -53,17 +57,14 @@ const setTheme = (dark: boolean) => {
       <div class="nav-mobile-divider"></div>
 
       <!-- Theme Toggle Link -->
-      <button 
-        @click="toggleTheme" 
+      <button
+        @click="nextMode"
         type="button"
         class="nav-mobile-theme-btn"
-        aria-label="Toggle theme"
+        :aria-label="`Theme: ${current.label}. Tap to change`"
       >
-        <svg v-if="isDark" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-        </svg>
-        <svg v-else class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" :d="current.icon" />
         </svg>
       </button>
     </div>
@@ -95,11 +96,11 @@ const setTheme = (dark: boolean) => {
           :key="theme.label"
           type="button"
           class="side-theme-btn"
-          :class="{ 'is-active': isDark === theme.dark }"
+          :class="{ 'is-active': mode === theme.id }"
           :aria-label="theme.label"
-          :aria-pressed="isDark === theme.dark"
+          :aria-pressed="mode === theme.id"
           :title="theme.label"
-          @click="setTheme(theme.dark)"
+          @click="setMode(theme.id)"
         >
           <svg class="side-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" :d="theme.icon" />
