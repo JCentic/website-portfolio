@@ -1,0 +1,16 @@
+@reference "../main.css";
+
+/* Animated pixel background, see components/BackgroundFx.vue */
+.fx-canvas {
+  @apply pointer-events-none fixed inset-0;
+  z-index: -1;
+}
+
+/* Sits above the phone menu bar */
+.fx-toggle {
+  @apply fixed bottom-24 right-3 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 lg:bottom-4 lg:right-4;
+}
+
+.fx-toggle:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Navbar from '~/components/Navbar.vue'
+import BackgroundFx from '~/components/BackgroundFx.vue'
 import SiteTour from '~/components/SiteTour.vue'
 
 useHead({
@@ -19,7 +20,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 transition-colors duration-300 relative overflow-x-clip" :class="{ 'is-intro': isIntro, 'intro-ready': introReady }">
+  <div class="min-h-screen bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 transition-colors duration-300 relative isolate overflow-x-clip" :class="{ 'is-intro': isIntro, 'intro-ready': introReady }">
+    <BackgroundFx />
     <Navbar />
     <SiteTour />
 
