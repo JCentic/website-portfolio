@@ -3,10 +3,12 @@
     <div class="about-column">
       <div class="about-block">
 
-        <NuxtLink to="/" class="about-back">← Home</NuxtLink>
-        <h1 class="about-heading">
-          <span class="about-title hover-flicker" data-text="Certifications">Certifications</span>
-        </h1>
+        <div class="about-sticky">
+          <NuxtLink to="/" class="about-back">← Home</NuxtLink>
+          <h1 class="about-heading">
+            <span class="about-title hover-flicker" data-text="Certifications">Certifications</span>
+          </h1>
+        </div>
 
         <p v-if="!certifications.length" class="about-text">
           I'm still adding my certifications here.
