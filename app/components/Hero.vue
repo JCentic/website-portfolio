@@ -18,8 +18,7 @@
           </h1>
           <p class="intro-role">
             JCentic ·
-            <span aria-hidden="true" class="intro-role-value">{{ currentRole }}</span>
-            <span class="sr-only">Web Developer and Game Developer</span>
+            <span class="intro-role-value">Software Developer</span>
           </p>
           <p class="intro-status">
             <span class="intro-dot" :class="{ 'is-online': isOnline }"></span>
@@ -49,39 +48,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 
-const roles = ['Web Developer', 'Game Developer'] as const
-const currentRole = ref<string>(roles[0])
 // null until the browser has checked the time, so the server never guesses
 const isOnline = ref<boolean | null>(null)
 
-const chars = '!<>-_\\/[]{}=+*^?#'
-let roleIndex = 0
-let frameId = 0
-let roleTimer: ReturnType<typeof setInterval> | undefined
 let statusTimer: ReturnType<typeof setInterval> | undefined
-
-// Reveals the next role one letter at a time, with random characters ahead of it
-const scrambleTo = (target: string) => {
-  let frame = 0
-  cancelAnimationFrame(frameId)
-
-  const update = () => {
-    const done = Math.floor(frame / 2)
-    const noise = Array.from(
-      { length: Math.max(target.length - done, 0) },
-      () => chars.charAt(Math.floor(Math.random() * chars.length))
-    ).join('')
-
-    currentRole.value = target.slice(0, done) + noise
-
-    if (done < target.length) {
-      frame++
-      frameId = requestAnimationFrame(update)
-    }
-  }
-
-  update()
-}
 
 const checkStatus = () => {
   const hour = Number(
@@ -97,18 +67,9 @@ const checkStatus = () => {
 onMounted(() => {
   checkStatus()
   statusTimer = setInterval(checkStatus, 60000)
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-  roleTimer = setInterval(() => {
-    roleIndex = (roleIndex + 1) % roles.length
-    scrambleTo(roles[roleIndex] ?? roles[0])
-  }, 4000)
 })
 
 onUnmounted(() => {
-  clearInterval(roleTimer)
   clearInterval(statusTimer)
-  cancelAnimationFrame(frameId)
 })
 </script>
