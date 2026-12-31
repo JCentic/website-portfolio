@@ -13,7 +13,9 @@
 
 <style scoped src="../assets/css/components/tour.css"></style>
 <script setup lang="ts">
-// Highlights the menu shortly after every load or refresh
+// Highlights the menu shortly after every load or refresh.
+// Not on the Projects page, which shows its own tip there (one at a time).
+const route = useRoute()
 const START_DELAY = 3000
 const PADDING = 8
 
@@ -64,6 +66,7 @@ const show = () => {
 }
 
 onMounted(() => {
+  if (route.path.startsWith('/projects')) return
   window.addEventListener('click', stop)
   window.addEventListener('resize', onResize)
   window.addEventListener('keydown', onKeyDown)

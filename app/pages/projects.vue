@@ -28,6 +28,7 @@
           v-for="(project, index) in shown"
           :key="project.id"
           :project="project"
+          :hint="showHint && index === 0"
           @open="card => detail?.open(project, card)"
           :style="{ '--delay': `${Math.min(index, 3) * 90}ms` }"
         />
@@ -56,4 +57,27 @@ const tabs: { id: Project['category']; label: string }[] = [
 const activeTab = ref<Project['category']>('programming')
 const shown = computed(() => projects.filter(p => p.category === activeTab.value))
 const countOf = (category: Project['category']) => projects.filter(p => p.category === category).length
+
+// A tip shortly after the page opens. Any click or Escape ends it.
+const showHint = ref(false)
+let hintTimer: ReturnType<typeof setTimeout> | undefined
+
+const endHint = () => {
+  showHint.value = false
+  clearTimeout(hintTimer)
+  window.removeEventListener('click', endHint)
+  window.removeEventListener('keydown', onKeyDown)
+}
+
+const onKeyDown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') endHint()
+}
+
+onMounted(() => {
+  window.addEventListener('click', endHint)
+  window.addEventListener('keydown', onKeyDown)
+  hintTimer = setTimeout(() => { showHint.value = true }, 1200)
+})
+
+onUnmounted(endHint)
 </script>
