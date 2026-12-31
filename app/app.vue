@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Navbar from '~/components/Navbar.vue'
+import SiteTour from '~/components/SiteTour.vue'
 
 useHead({
   titleTemplate: title => title ? `${title} · Joseph Claire L. Paquinol` : 'Joseph Claire L. Paquinol · Software Developer'
@@ -20,6 +21,7 @@ onMounted(() => {
 <template>
   <div class="min-h-screen bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 transition-colors duration-300 relative overflow-x-clip" :class="{ 'is-intro': isIntro, 'intro-ready': introReady }">
     <Navbar />
+    <SiteTour />
 
     <!-- Each page fades in when it appears, see main.css -->
     <div class="site-content">

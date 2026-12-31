@@ -1,0 +1,52 @@
+@reference "../main.css";
+
+/* Menu highlight, see components/SiteTour.vue */
+
+/* A clear window over the menu; its very wide shadow dims everything else */
+.tour-spot {
+  @apply pointer-events-none fixed rounded-lg border-2 border-white;
+  z-index: 200;
+  box-shadow: 0 0 0 200vmax rgb(0 0 0 / 0.55);
+  animation: tour-in 0.3s ease-out both;
+}
+
+.tour-spot.is-pill {
+  @apply rounded-full;
+}
+
+.tour-note {
+  @apply fixed w-64 rounded-lg border border-zinc-900 bg-white p-3 dark:border-zinc-100 dark:bg-zinc-950;
+  z-index: 201;
+  animation: tour-in 0.3s ease-out both;
+}
+
+.tour-text {
+  @apply text-sm leading-6 text-zinc-900 dark:text-zinc-100;
+}
+
+.tour-close {
+  @apply mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-sm bg-zinc-900 px-4 text-sm font-medium text-white dark:bg-zinc-100 dark:text-zinc-950;
+}
+
+.tour-close:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+/* Fade out on close; the page is clickable again straight away */
+.tour-leave-active {
+  transition: opacity 0.25s ease-out;
+  pointer-events: none;
+}
+
+.tour-leave-active * {
+  pointer-events: none;
+}
+
+.tour-leave-to {
+  opacity: 0;
+}
+
+@keyframes tour-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
