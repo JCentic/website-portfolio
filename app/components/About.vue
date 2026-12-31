@@ -11,8 +11,7 @@
         <p class="about-text">
           I am a BSIT student and freelance junior developer focused on building clean,
           responsive, and functional websites, web apps, and software solutions for both
-          mobile and desktop platforms. I mainly work with FastAPI, PostgreSQL, MySQL,
-          Vue.js, Nuxt, HTML, CSS, JavaScript, and Git to create responsive interfaces,
+          mobile and desktop platforms. I mainly create responsive interfaces,
           interactive dashboards, and management systems.
         </p>
         <p class="about-text">
