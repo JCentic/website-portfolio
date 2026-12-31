@@ -61,7 +61,7 @@
 <script setup lang="ts">
 const facts = [
   { label: 'Location', value: 'Davao del Norte, Philippines' },
-  { label: 'Education', value: 'BSIT, DNSC' },
+  { label: 'Education', value: 'BSIT, DNSC (4th year)' },
   { label: 'Open to', value: 'Freelance work and internships' }
 ]
 
