@@ -1,0 +1,69 @@
+@reference "../main.css";
+
+/* Email and GitHub, below About me on the home page */
+.contact-links {
+  @apply px-6;
+}
+
+.contact-links-column {
+  @apply mx-auto max-w-3xl border-b border-zinc-200 dark:border-zinc-800;
+}
+
+/* A row split by a thin line, the whole cell is clickable */
+.intro-links {
+  @apply grid sm:grid-cols-2;
+}
+
+.intro-item {
+  @apply border-t border-zinc-200 dark:border-zinc-800 py-3 first:border-t-0 sm:border-t-0 sm:border-l sm:px-2 sm:first:border-l-0 sm:first:pl-0;
+}
+
+.intro-link {
+  @apply flex min-h-11 items-center gap-3 rounded-sm p-2 text-zinc-900 dark:text-zinc-100 transition-[background-color,transform] duration-150 ease-out;
+}
+
+.intro-link:active {
+  transform: scale(0.98);
+}
+
+.intro-link:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+.intro-icon {
+  @apply w-6 h-6 shrink-0;
+}
+
+.intro-link-text {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.intro-link-title {
+  @apply font-mono text-sm font-bold;
+}
+
+.intro-link-detail {
+  @apply truncate font-mono text-xs text-zinc-600 dark:text-zinc-400;
+}
+
+.intro-arrow {
+  @apply text-zinc-400 dark:text-zinc-600 transition-[color,transform] duration-150 ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-link:hover {
+    @apply bg-zinc-100 dark:bg-zinc-900;
+  }
+
+  .intro-link:hover .intro-arrow {
+    @apply text-zinc-900 dark:text-zinc-100;
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-link,
+  .intro-arrow {
+    transform: none !important;
+  }
+}

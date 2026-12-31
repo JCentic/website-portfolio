@@ -13,6 +13,11 @@
   @apply border-b border-zinc-200 dark:border-zinc-800 py-12;
 }
 
+/* Home page: no heading, reads as a continuation of the intro */
+.about-block.is-joined {
+  @apply pt-6;
+}
+
 .about-heading {
   @apply mb-6 flex items-baseline gap-3 text-xl text-zinc-900 dark:text-zinc-100;
 }
@@ -27,6 +32,11 @@
 
 .about-facts {
   @apply mt-8;
+}
+
+/* Bottom of the home page; extra space keeps it clear of the phone menu bar */
+.about.is-end {
+  @apply pb-28 lg:pb-12;
 }
 
 .about-row {

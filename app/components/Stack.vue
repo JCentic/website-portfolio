@@ -4,7 +4,7 @@
       <div class="about-block">
 
         <h2 class="about-heading">
-        <span class="about-number" aria-hidden="true">03</span>
+        <span class="about-number" aria-hidden="true">02</span>
         <span class="about-title hover-flicker" data-text="Tech stack">Tech stack</span>
       </h2>
 
