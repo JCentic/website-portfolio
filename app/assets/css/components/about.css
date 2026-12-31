@@ -104,3 +104,12 @@
     @apply underline;
   }
 }
+
+/* Certifications: the Verify link is 44px tall, so center the date against it */
+.about.is-page .about-row {
+  @apply sm:items-center;
+}
+
+.about.is-page .about-value .about-more {
+  @apply ml-3;
+}
