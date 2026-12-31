@@ -1,0 +1,88 @@
+@reference "../main.css";
+
+/* Home tech stack invitation, see components/Stack.vue. No box or shadow, see docs/design.md */
+.teaser {
+  @apply block rounded-sm;
+}
+
+.stack-header {
+  @apply mb-6 flex items-center justify-between gap-4;
+}
+
+.stack-header .about-heading {
+  @apply mb-0;
+}
+
+.teaser-rows {
+  @apply flex flex-col gap-2 border-y border-zinc-200 py-6 dark:border-zinc-800;
+}
+
+/* Words fade out at both ends */
+.teaser-row {
+  @apply block overflow-hidden whitespace-nowrap;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.teaser-track {
+  @apply flex w-max;
+  animation: teaser-slide 34s linear infinite;
+}
+
+.is-learning .teaser-track {
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+.teaser-half {
+  @apply flex shrink-0;
+}
+
+.teaser-word {
+  @apply flex items-center gap-6 pr-6 text-3xl leading-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl;
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+.teaser-word::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+
+.is-learning .teaser-word {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-zinc-500);
+}
+
+.is-learning .teaser-word::after {
+  background: var(--color-zinc-500);
+}
+
+@keyframes teaser-slide {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A still, wrapped list instead of the moving rows */
+  .teaser-row {
+    @apply whitespace-normal;
+    mask-image: none;
+  }
+
+  .teaser-track {
+    @apply w-auto;
+    animation: none;
+  }
+
+  .teaser-half {
+    @apply shrink flex-wrap gap-y-2;
+  }
+
+  .teaser-half + .teaser-half {
+    display: none;
+  }
+
+  .teaser-word {
+    @apply text-2xl;
+  }
+}

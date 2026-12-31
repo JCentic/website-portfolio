@@ -1,0 +1,181 @@
+@reference "../main.css";
+
+/* Featured projects carousel, see components/ProjectCarousel.vue */
+.carousel-stage {
+  @apply relative aspect-[16/10] w-full select-none overflow-hidden sm:aspect-[16/7];
+  perspective: 1200px;
+  touch-action: pan-y;
+}
+
+/* The front card sits in the middle; the others are moved, turned and faded from there */
+.carousel-card {
+  @apply absolute top-0 h-full cursor-pointer overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900;
+  left: 0;
+  width: 100%;
+  transition: transform 600ms cubic-bezier(0.32, 0.72, 0, 1), opacity 600ms ease-out, filter 600ms ease-out;
+}
+
+@media (min-width: 640px) {
+  .carousel-card {
+    left: 15%;
+    width: 70%;
+  }
+}
+
+.carousel-card.is-front {
+  @apply cursor-default;
+  z-index: 3;
+  transform: none;
+}
+
+.carousel-card.is-left,
+.carousel-card.is-right {
+  z-index: 2;
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.carousel-card.is-left {
+  transform: translateX(-36%) scale(0.78) rotateY(38deg);
+}
+
+.carousel-card.is-right {
+  transform: translateX(36%) scale(0.78) rotateY(-38deg);
+}
+
+.carousel-card.is-back {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+}
+
+.carousel-zone {
+  @apply absolute inset-y-0 hidden w-[15%] cursor-pointer;
+  z-index: 4;
+}
+
+.carousel-zone.is-previous {
+  left: 0;
+}
+
+.carousel-zone.is-next {
+  right: 0;
+}
+
+/* Hovering a side leans the carousel that way: the neighbour comes forward and the front card gives way */
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+  .carousel-zone {
+    display: block;
+  }
+
+  .carousel-stage:has(.carousel-zone.is-previous:hover) .carousel-card.is-left {
+    opacity: 0.85;
+    filter: grayscale(0.2);
+    transform: translateX(-31%) scale(0.84) rotateY(26deg);
+  }
+
+  .carousel-stage:has(.carousel-zone.is-next:hover) .carousel-card.is-right {
+    opacity: 0.85;
+    filter: grayscale(0.2);
+    transform: translateX(31%) scale(0.84) rotateY(-26deg);
+  }
+
+  .carousel-stage:has(.carousel-zone.is-previous:hover) .carousel-card.is-front {
+    transform: translateX(6%) scale(0.97) rotateY(-9deg);
+  }
+
+  .carousel-stage:has(.carousel-zone.is-next:hover) .carousel-card.is-front {
+    transform: translateX(-6%) scale(0.97) rotateY(9deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-stage .carousel-card.is-front {
+    transform: none !important;
+  }
+}
+
+.carousel-image {
+  @apply h-full w-full object-cover object-top;
+}
+
+.carousel-placeholder {
+  @apply flex items-center justify-center text-center font-mono text-xs leading-6 text-zinc-600 dark:text-zinc-400;
+}
+
+.carousel-controls {
+  @apply mt-4 flex items-center justify-center gap-4;
+}
+
+.carousel-arrow {
+  @apply flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-200 text-zinc-900 dark:border-zinc-700 dark:text-zinc-100;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+
+.carousel-arrow:active {
+  transform: scale(0.95);
+}
+
+.carousel-dots {
+  @apply flex items-center;
+}
+
+/* A large click area around a small square */
+.carousel-dot {
+  @apply flex h-11 w-7 cursor-pointer items-center justify-center;
+}
+
+.carousel-mark {
+  @apply h-2 w-2 bg-zinc-300 dark:bg-zinc-700;
+  transition: transform 200ms ease-out;
+}
+
+.carousel-dot.is-active .carousel-mark {
+  @apply bg-zinc-900 dark:bg-zinc-100;
+  transform: scale(1.5);
+}
+
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible,
+.carousel-link:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+/* A minimum height keeps the page from jumping as descriptions change length */
+.carousel-info {
+  @apply mx-auto mt-2 flex min-h-40 max-w-xl flex-col items-center text-center;
+}
+
+.carousel-title {
+  @apply font-sans text-base font-semibold text-zinc-900 dark:text-zinc-100;
+}
+
+.carousel-desc {
+  @apply mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400;
+}
+
+.carousel-links {
+  @apply mt-2 flex gap-5;
+}
+
+.carousel-link {
+  @apply inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline-offset-4 dark:text-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel-arrow:hover {
+    @apply bg-zinc-100 dark:bg-zinc-900;
+  }
+
+  .carousel-link:hover {
+    @apply underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .carousel-mark {
+    transition: none;
+  }
+}

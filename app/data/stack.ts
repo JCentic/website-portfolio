@@ -6,22 +6,22 @@ export const stack = [
 
 export const quests = [
   {
-    label: 'Main quest',
-    title: 'CyberMorph (Capstone)',
+    label: 'Capstone',
+    title: 'CyberMorph',
     description: 'Build an AI-based cybersecurity mobile simulation game with cloud integration using Vue.js, FastAPI, SQLAlchemy, PostgreSQL, and Godot.'
   },
   {
-    label: 'Side quest',
+    label: 'Also learning',
     title: 'ORMs & Databases',
     description: 'Integrate SQL data structures using SQLAlchemy (Python) and Sequelize (Node.js).'
   },
   {
-    label: 'Side quest',
+    label: 'Also learning',
     title: 'Design Patterns',
     description: 'Implement patterns like MVC, Singleton, and Factory across frontend/backend stacks.'
   },
   {
-    label: 'Learning journey',
+    label: 'Also learning',
     title: 'Agentic Engineering',
     description: 'Master agentic workflows, intent-first prompt schemas, and structured context isolation.'
   }

@@ -1,0 +1,127 @@
+@reference "../main.css";
+
+/* Stack page: a flat system diagram and the learning cards. No shadows, see docs/design.md */
+.stack-title {
+  @apply mt-8 mb-6 text-2xl text-zinc-900 dark:text-zinc-100 sm:text-3xl;
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+/* The line down the left side, and the block of data travelling along it */
+.rail {
+  @apply relative;
+}
+
+.rail-line {
+  @apply absolute top-1 bottom-0 w-px bg-zinc-300 dark:bg-zinc-700;
+  left: 5px;
+}
+
+.rail-run {
+  @apply pointer-events-none absolute top-1 bottom-2 left-0;
+  animation: rail-run 3.2s linear infinite;
+}
+
+.rail-block {
+  @apply absolute top-0 bg-zinc-900 dark:bg-zinc-100;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+}
+
+@keyframes rail-run {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+.rail-layer {
+  @apply relative pb-8 pl-8;
+}
+
+.rail-node {
+  @apply absolute top-1 left-0 border border-zinc-900 bg-white dark:border-zinc-100 dark:bg-zinc-950;
+  width: 11px;
+  height: 11px;
+}
+
+.rail-label {
+  @apply mb-3 font-mono text-xs font-medium leading-5 text-zinc-600 dark:text-zinc-400;
+}
+
+.chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.chip {
+  @apply cursor-default rounded-sm border border-zinc-300 bg-white px-4 py-2 text-lg text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 sm:text-2xl;
+  font-family: 'Pixelify Sans', sans-serif;
+  animation: rise 400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.quest-grid {
+  @apply grid gap-3 sm:grid-cols-3;
+}
+
+.quest-card {
+  @apply relative overflow-hidden rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950;
+  transition: border-color 150ms ease-out;
+}
+
+/* The capstone takes the whole row, with a moving line of blocks along its top */
+.quest-card.is-main {
+  @apply p-6 sm:col-span-3;
+}
+
+.quest-march {
+  @apply absolute inset-x-0 top-0 h-1.5 text-zinc-900 dark:text-zinc-100;
+  background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 16px);
+  animation: march 800ms linear infinite;
+  right: -16px;
+}
+
+@keyframes march {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(0); }
+}
+
+.quest-label {
+  @apply font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400;
+}
+
+.quest-title {
+  @apply mt-2 font-sans text-sm font-semibold text-zinc-900 dark:text-zinc-100;
+}
+
+.is-main .quest-title {
+  @apply text-2xl font-normal sm:text-3xl;
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+.quest-desc {
+  @apply mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    @apply border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950;
+  }
+
+  .quest-card:hover {
+    @apply border-zinc-900 dark:border-zinc-400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .quest-march {
+    animation: none;
+  }
+
+  .rail-run {
+    display: none;
+  }
+}
