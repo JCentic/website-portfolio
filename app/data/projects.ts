@@ -67,7 +67,7 @@ export const projects: Project[] = [
     tags: ['3rd Year','Top 9 Overall - School Technopreneurship Competition', 'FastAPI', 'VueJs', 'PostgreSQL', 'Neon'],
     githubUrl: '',
     demoUrl: '',
-    imageUrl: '/images/projects/techno.png',
+    imageUrl: '', // new image coming
     category: 'programming'
   },
   {

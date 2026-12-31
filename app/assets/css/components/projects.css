@@ -42,6 +42,10 @@
   @apply aspect-video w-full border-b border-zinc-200 dark:border-zinc-800 object-cover;
 }
 
+.project-placeholder {
+  @apply flex items-center justify-center bg-zinc-100 dark:bg-zinc-900 font-mono text-xs text-zinc-600 dark:text-zinc-400;
+}
+
 .project-body {
   @apply flex flex-1 flex-col p-4;
 }
