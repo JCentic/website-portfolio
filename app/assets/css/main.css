@@ -33,6 +33,8 @@ h1, h2, h3, h4, h5, h6 {
 .contact-panel-title {
   font-family: var(--font-pixel) !important;
   font-weight: 500 !important;
+  /* Pixelify Sans joins "fi" into a glyph that reads badly */
+  font-variant-ligatures: none;
 }
 
 /* Slowly floats the background dot pattern */
