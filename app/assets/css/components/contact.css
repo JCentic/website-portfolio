@@ -2,11 +2,11 @@
 
 /* Contact: same narrow column as the intro, see docs/design.md */
 .contact {
-  @apply px-6 pt-4 pb-28 lg:pt-12 lg:pb-12;
+  @apply px-6 pt-10 pb-28 lg:pt-18 lg:pb-12;
 }
 
 .contact-column {
-  @apply mx-auto max-w-3xl pt-12;
+  @apply mx-auto max-w-3xl;
 }
 
 .contact-heading {
@@ -125,4 +125,13 @@ textarea.form-input {
   .contact-btn.is-primary:hover:not(:disabled) {
     @apply bg-zinc-700 dark:bg-zinc-300;
   }
+}
+
+/* Stays at the top while the form scrolls, like the Projects page */
+.contact-sticky {
+  @apply sticky top-0 z-10 mb-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 pt-6 pb-4;
+}
+
+.contact-sticky .contact-heading {
+  @apply mb-0;
 }

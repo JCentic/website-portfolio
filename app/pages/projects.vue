@@ -24,8 +24,16 @@
       </div>
 
       <ul class="projects-list">
-        <ProjectCard v-for="project in shown" :key="project.id" :project="project" detailed />
+        <ProjectCard
+          v-for="(project, index) in shown"
+          :key="project.id"
+          :project="project"
+          @open="card => detail?.open(project, card)"
+          :style="{ '--delay': `${Math.min(index, 3) * 90}ms` }"
+        />
       </ul>
+
+      <ProjectDialog ref="detail" />
 
     </div>
   </section>
@@ -33,9 +41,12 @@
 
 <style scoped src="../assets/css/components/projects.css"></style>
 <script setup lang="ts">
+import ProjectDialog from '~/components/ProjectDialog.vue'
 import { projects, type Project } from '~/data/projects'
 
 useHead({ title: 'Projects' })
+
+const detail = ref<InstanceType<typeof ProjectDialog> | null>(null)
 
 const tabs: { id: Project['category']; label: string }[] = [
   { id: 'programming', label: 'Programming' },

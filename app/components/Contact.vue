@@ -2,13 +2,15 @@
   <section id="contact" class="contact">
     <div class="contact-column">
 
-      <NuxtLink to="/" class="contact-back">← Home</NuxtLink>
-      <h1 class="contact-heading">
-        <span class="contact-title hover-flicker" data-text="Get in touch">Get in touch</span>
-      </h1>
+      <div class="contact-sticky">
+        <NuxtLink to="/" class="contact-back">← Home</NuxtLink>
+        <h1 class="contact-heading">
+          <span class="contact-title hover-flicker" data-text="Get in touch">Get in touch</span>
+        </h1>
+      </div>
 
       <p class="contact-intro">
-        Have a quest proposal, a job opening, or want to collaborate? Send a message here, or email
+        Have a project proposal, a job opening, or want to collaborate? Send a message here, or email
         <a href="mailto:jpaquinol44@gmail.com" class="contact-link">jpaquinol44@gmail.com</a>.
       </p>
 

@@ -1,52 +1,20 @@
 <template>
-  <li class="project-card" :class="{ 'is-detailed': detailed }">
-    <img
-      v-if="project.imageUrl"
-      :src="project.imageUrl"
-      :alt="project.title"
-      class="project-image"
-      loading="lazy"
-    />
-    <div v-else class="project-image project-placeholder">Image coming soon</div>
-    <div class="project-body">
-      <p v-if="detailed" class="project-year">{{ year }}</p>
-      <h3 class="project-title">{{ project.title }}</h3>
-      <p class="project-desc">{{ project.description }}</p>
-      <ul v-if="detailed" class="project-tags" aria-label="Built with">
-        <li v-for="tag in stack" :key="tag" class="project-tag">{{ tag }}</li>
-      </ul>
-
-      <div v-if="project.githubUrl || project.demoUrl" class="project-links">
-        <a
-          v-if="project.githubUrl"
-          :href="project.githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-link"
-        >
-          Repository ↗
-        </a>
-        <a
-          v-if="project.demoUrl"
-          :href="project.demoUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-link"
-        >
-          Live demo ↗
-        </a>
-      </div>
-    </div>
+  <li class="showcase">
+    <button type="button" class="showcase-card" aria-haspopup="dialog" @click="open">
+      <img v-if="project.imageUrl" :src="project.imageUrl" alt="" class="showcase-image" loading="lazy" />
+      <span v-else class="showcase-image showcase-placeholder">Image coming soon</span>
+      <span class="showcase-title">{{ project.title }}</span>
+    </button>
   </li>
 </template>
 
-<style scoped src="../assets/css/components/projects.css"></style>
+<style scoped src="../assets/css/components/project-card.css"></style>
 <script setup lang="ts">
 import type { Project } from '~/data/projects'
 
-const props = defineProps<{ project: Project; detailed?: boolean }>()
+defineProps<{ project: Project }>()
 
-// The first tag of every project is its year level
-const year = computed(() => props.project.tags[0])
-const stack = computed(() => [...new Set(props.project.tags.slice(1))])
+// The card itself is sent along, so the details can grow out of it
+const emit = defineEmits<{ open: [card: HTMLElement] }>()
+const open = (event: MouseEvent) => emit('open', event.currentTarget as HTMLElement)
 </script>

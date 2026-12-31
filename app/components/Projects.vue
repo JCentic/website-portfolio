@@ -10,9 +10,7 @@
         <NuxtLink to="/projects" class="projects-more">All Projects →</NuxtLink>
       </div>
 
-      <ul class="projects-grid">
-        <ProjectCard v-for="project in featured" :key="project.id" :project="project" />
-      </ul>
+      <ProjectCarousel :items="featured" />
 
     </div>
   </section>
@@ -20,6 +18,7 @@
 
 <style scoped src="../assets/css/components/projects.css"></style>
 <script setup lang="ts">
+import ProjectCarousel from '~/components/ProjectCarousel.vue'
 import { projects } from '~/data/projects'
 
 // Shown first, in this order
