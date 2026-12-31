@@ -222,7 +222,7 @@ const handleSubmit = async () => {
     resetFormValues()
   } catch (err: any) {
     status.value = 'error'
-    errorMessage.value = err.data?.message || 'Something went wrong. Please try again.'
+    errorMessage.value = err.data?.data?.message || 'Something went wrong. Please try again.'
   }
 }
 

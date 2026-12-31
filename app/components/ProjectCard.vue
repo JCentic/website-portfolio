@@ -1,11 +1,13 @@
 <template>
   <li class="project-card" :class="{ 'is-detailed': detailed }">
     <img
+      v-if="project.imageUrl"
       :src="project.imageUrl"
       :alt="project.title"
       class="project-image"
       loading="lazy"
     />
+    <div v-else class="project-image project-placeholder">Image coming soon</div>
     <div class="project-body">
       <p v-if="detailed" class="project-year">{{ year }}</p>
       <h3 class="project-title">{{ project.title }}</h3>
