@@ -242,3 +242,12 @@ h1, h2, h3, h4, h5, h6 {
 .dark .hover-flicker::after {
   text-shadow: 3px 0 rgba(0, 0, 0, 0.9);
 }
+
+/* Desktop: sidebar and content column sit together in the middle of the page */
+@media (min-width: 1024px) {
+  .site-content {
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-left: 200px;
+  }
+}

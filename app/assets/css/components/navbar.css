@@ -31,85 +31,78 @@
 
 
 /* ==========================================
-   Desktop Side Navigation (Floating Dock)
+   Desktop sidebar, see docs/design.md
    ========================================== */
-.nav-side-floating {
-  @apply fixed left-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-4 p-2 bg-zinc-100/80 dark:bg-zinc-900/40 backdrop-blur-md border border-zinc-200/60 dark:border-zinc-800/60 rounded-3xl shadow-xl shadow-zinc-500/5 dark:shadow-black/25 transition-all duration-300 w-14;
-  display: none !important;
+.side {
+  @apply fixed top-0 bottom-0 z-50 w-40 flex-col overflow-y-auto pt-24 pb-8;
+  display: none;
+  left: calc(max(0px, (100% - 1040px) / 2) + 24px);
 }
 
 @media (min-width: 1024px) {
-  .nav-side-floating {
-    display: flex !important;
-  }
-  
-  .nav-side-floating:hover {
-    @apply w-40 p-3 items-stretch;
+  .side {
+    display: flex;
   }
 }
 
-.nav-side-logo {
-  @apply w-10 h-10 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-center font-black text-sm tracking-tighter text-zinc-900 dark:text-white hover:scale-[1.02] active:scale-98 transition-all duration-300 select-none overflow-hidden shrink-0;
+.side-name {
+  @apply mb-6 self-start font-pixel text-xl text-zinc-900 dark:text-zinc-100;
+  cursor: pointer;
 }
 
-.nav-side-floating:hover .nav-side-logo {
-  @apply w-full justify-start px-3 gap-0.5;
+.side-menu {
+  @apply flex flex-col border-y border-zinc-200 dark:border-zinc-800 py-2;
 }
 
-.logo-full {
-  @apply max-w-0 opacity-0 transition-all duration-300 ease-out inline-block overflow-hidden whitespace-nowrap;
+.side-link {
+  @apply flex min-h-9 items-center gap-3 rounded-sm px-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 transition-colors duration-150 ease-out;
 }
 
-.nav-side-floating:hover .logo-full {
-  @apply max-w-[80px] opacity-100;
+.side-link.is-active {
+  @apply bg-zinc-100 dark:bg-zinc-900 font-bold text-zinc-900 dark:text-zinc-100;
 }
 
-.nav-side-divider {
-  @apply h-px bg-zinc-200 dark:bg-zinc-800/80 transition-all duration-300 w-6 self-center;
+.side-icon {
+  @apply w-4 h-4 shrink-0;
 }
 
-.nav-side-floating:hover .nav-side-divider {
-  @apply w-full;
+.side-theme {
+  @apply mt-4 flex gap-1 self-start rounded-lg border border-zinc-200 dark:border-zinc-800 p-1;
 }
 
-.nav-side-menu {
-  @apply flex flex-col gap-2;
+.side-theme-btn {
+  @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-zinc-600 dark:text-zinc-400 transition-[background-color,color,transform] duration-150 ease-out;
 }
 
-.nav-side-link {
-  @apply relative w-10 h-10 rounded-2xl flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-300 cursor-pointer select-none border border-transparent shrink-0 overflow-hidden;
+.side-theme-btn.is-active {
+  @apply bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950;
 }
 
-.nav-side-link.is-active {
-  @apply bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white border-zinc-200/60 dark:border-zinc-800/60 shadow-sm;
+.side-theme-btn:active {
+  transform: scale(0.97);
 }
 
-.nav-side-floating:hover .nav-side-link {
-  @apply w-full justify-start px-3 gap-3;
+.side-contact {
+  @apply mt-auto text-xs leading-5 text-zinc-600 dark:text-zinc-400;
 }
 
-/* Inline Labels on Hover */
-.nav-side-label {
-  @apply max-w-0 opacity-0 transition-all duration-300 ease-out inline-block overflow-hidden whitespace-nowrap text-xs font-bold tracking-wide uppercase;
+.side-email {
+  @apply mt-2 block break-all text-zinc-900 dark:text-zinc-100 underline-offset-4;
 }
 
-.nav-side-floating:hover .nav-side-label {
-  @apply max-w-[80px] opacity-100;
+.side-name:focus-visible,
+.side-link:focus-visible,
+.side-theme-btn:focus-visible,
+.side-email:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
 }
 
-.nav-side-theme-btn {
-  @apply w-10 h-10 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:scale-[1.02] active:scale-98 transition-all duration-300 shrink-0 overflow-hidden;
-}
+@media (hover: hover) and (pointer: fine) {
+  .side-link:hover {
+    @apply text-zinc-900 dark:text-zinc-100;
+  }
 
-.nav-side-floating:hover .nav-side-theme-btn {
-  @apply w-full justify-start px-3 gap-3;
-}
-
-/* Theme Toggle Label */
-.theme-label {
-  @apply max-w-0 opacity-0 transition-all duration-300 ease-out inline-block overflow-hidden whitespace-nowrap text-xs font-bold tracking-wide uppercase;
-}
-
-.nav-side-floating:hover .theme-label {
-  @apply max-w-[80px] opacity-100;
+  .side-email:hover {
+    @apply underline;
+  }
 }
