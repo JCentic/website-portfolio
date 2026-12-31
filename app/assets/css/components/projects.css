@@ -13,6 +13,15 @@
   @apply mb-6 flex items-baseline gap-3 text-xl text-zinc-900 dark:text-zinc-100;
 }
 
+/* Home preview: heading on the left, "All Projects" on the right */
+.projects-header {
+  @apply mb-6 flex items-center justify-between gap-4;
+}
+
+.projects-header .projects-heading {
+  @apply mb-0;
+}
+
 .projects-number {
   @apply font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400;
 }
@@ -22,7 +31,7 @@
 }
 
 .projects-grid {
-  @apply mb-8 grid gap-3 sm:grid-cols-2;
+  @apply grid gap-3 sm:grid-cols-2;
 }
 
 .project-card {
