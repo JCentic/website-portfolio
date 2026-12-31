@@ -1,187 +1,128 @@
 @reference "../main.css";
 
-.contact-section {
-  @apply relative py-28 bg-zinc-100 dark:bg-zinc-900 transition-colors duration-300;
+/* Contact: same narrow column as the intro, see docs/design.md */
+.contact {
+  @apply px-6 pt-4 pb-28 lg:pt-12 lg:pb-12;
 }
 
-.contact-container {
-  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10;
+.contact-column {
+  @apply mx-auto max-w-3xl pt-12;
 }
 
-.contact-header {
-  @apply text-center md:text-left mb-16;
+.contact-heading {
+  @apply mb-6 flex items-baseline gap-3 text-xl text-zinc-900 dark:text-zinc-100;
 }
 
-.contact-title {
-  @apply text-3xl sm:text-4xl font-black tracking-tight text-zinc-900 dark:text-zinc-50;
+.contact-back {
+  @apply mb-4 flex w-fit min-h-11 items-center font-mono text-sm text-zinc-900 dark:text-zinc-100 underline-offset-4;
 }
 
-.contact-subtitle {
-  @apply text-sm sm:text-base text-zinc-500 dark:text-zinc-400 mt-2;
+.contact-back:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
 }
 
-/* Bento-style split layout */
-.contact-grid {
-  @apply grid grid-cols-1 md:grid-cols-3 gap-8;
+@media (hover: hover) and (pointer: fine) {
+  .contact-back:hover {
+    @apply underline;
+  }
 }
 
-/* Info Panel (Left Card) */
-.contact-info-panel {
-  @apply md:col-span-1 bg-white/70 dark:bg-zinc-950/40 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/50 rounded-3xl p-8 hover:border-zinc-300 dark:hover:border-zinc-700/80 transition-all duration-300 flex flex-col justify-between;
+.contact-intro {
+  @apply text-base leading-7 text-zinc-600 dark:text-zinc-400;
 }
 
-.info-title {
-  @apply text-xl font-bold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-2;
+.contact-link {
+  @apply text-zinc-900 dark:text-zinc-100 underline underline-offset-4;
 }
 
-.info-desc {
-  @apply text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6;
+.contact-clock {
+  @apply mt-4 mb-8 flex flex-wrap items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400;
 }
 
-.contact-details-list {
-  @apply space-y-4 mb-8;
+.contact-time {
+  @apply font-mono tabular-nums text-zinc-900 dark:text-zinc-100;
 }
 
-.contact-detail-item {
-  @apply flex items-center gap-3 text-sm text-zinc-700 dark:text-zinc-300;
+.contact-dot {
+  @apply w-2 h-2 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600;
 }
 
-.contact-detail-icon-wrapper {
-  @apply p-2 bg-zinc-200/60 dark:bg-zinc-800/60 border border-transparent rounded-xl shrink-0 text-zinc-800 dark:text-zinc-200 transition-all duration-300;
+.contact-dot.is-online {
+  @apply bg-emerald-500;
 }
 
-.contact-detail-item:hover .contact-detail-icon-wrapper {
-  @apply bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20;
-}
-
-.contact-detail-link {
-  @apply hover:text-zinc-950 dark:hover:text-white transition-colors duration-200;
-}
-
-/* Form Panel (Right Card) */
-.contact-form-panel {
-  @apply md:col-span-2 bg-white/70 dark:bg-zinc-950/40 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/50 rounded-3xl p-8 hover:border-zinc-300 dark:hover:border-zinc-700/80 transition-all duration-300;
-}
-
-.form-group-grid {
-  @apply grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6;
+.form-row {
+  @apply grid sm:grid-cols-2 sm:gap-4;
 }
 
 .form-group {
-  @apply flex flex-col;
+  @apply mb-4 flex flex-col gap-2;
 }
 
 .form-label {
-  @apply text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2;
+  @apply text-sm font-medium text-zinc-900 dark:text-zinc-100;
 }
 
 .form-input {
-  @apply w-full px-4 py-3.5 rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 border border-zinc-200/50 dark:border-zinc-800/50 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-zinc-900 dark:focus:border-white focus:ring-1 focus:ring-zinc-900 dark:focus:ring-white transition-all duration-300 text-sm;
+  @apply min-h-11 w-full rounded-sm border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-base text-zinc-900 dark:text-zinc-100;
 }
 
-.form-textarea {
-  @apply min-h-[230px] resize-y;
+textarea.form-input {
+  @apply resize-y;
 }
 
 .form-input-error {
-  @apply border-red-500/50 dark:border-red-500/40 focus:border-red-500 dark:focus:border-red-500 focus:ring-red-500 dark:focus:ring-red-500;
+  @apply border-red-600 dark:border-red-400;
+}
+
+.form-input:focus-visible,
+.contact-btn:focus-visible,
+.contact-link:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
 }
 
 .error-text {
-  @apply text-red-500 dark:text-red-400 text-[11px] mt-1.5 font-medium transition-all duration-200;
+  @apply text-sm text-red-600 dark:text-red-400;
 }
 
-/* Submit Button */
-.submit-btn {
-  @apply w-full py-3.5 px-6 text-sm font-bold rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-100 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 transform active:scale-[0.98] flex items-center justify-center gap-2 shadow-md shadow-zinc-900/10 dark:shadow-white/5 cursor-pointer select-none;
+.contact-btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-zinc-200 dark:border-zinc-800 px-4 text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-[background-color,border-color,transform] duration-150 ease-out;
 }
 
-/* Spinner Icon */
-.spinner {
-  @apply animate-spin h-4 w-4 text-white dark:text-zinc-950;
+.contact-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-/* Success & Error State Views */
-.feedback-container {
-  @apply flex flex-col items-center text-center py-12 px-4;
+.contact-btn.is-primary {
+  @apply border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950;
 }
 
-.feedback-icon-wrapper-success {
-  @apply p-4 bg-emerald-100 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-full mb-6 border border-emerald-200/50 dark:border-emerald-800/50 animate-bounce;
+.contact-btn:disabled {
+  @apply cursor-not-allowed opacity-50;
 }
 
-.feedback-icon-wrapper-error {
-  @apply p-4 bg-red-100 dark:bg-red-950/30 text-red-600 dark:text-red-400 rounded-full mb-6 border border-red-200/50 dark:border-red-800/50;
+.feedback {
+  @apply rounded-lg border border-zinc-200 dark:border-zinc-800 p-6;
 }
 
 .feedback-title {
-  @apply text-2xl font-black text-zinc-900 dark:text-zinc-50 mb-2;
+  @apply font-sans text-base font-semibold text-zinc-900 dark:text-zinc-100;
 }
 
 .feedback-desc {
-  @apply text-sm text-zinc-600 dark:text-zinc-400 max-w-md mb-8 leading-relaxed;
+  @apply mt-2 mb-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400;
 }
 
-.feedback-btn {
-  @apply px-6 py-2.5 text-xs font-bold rounded-xl border border-zinc-900 dark:border-white bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-all duration-200 cursor-pointer;
+.contact-footer {
+  @apply mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm text-zinc-600 dark:text-zinc-400;
 }
 
-/* Footer styles inside Contact component */
-.footer-wrapper {
-  @apply border-t border-zinc-200/60 dark:border-zinc-800/60 mt-24 pt-8 text-center text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10;
-}
+@media (hover: hover) and (pointer: fine) {
+  .contact-btn:hover:not(:disabled) {
+    @apply border-zinc-900 dark:border-zinc-100;
+  }
 
-.footer-nav {
-  @apply flex items-center gap-6;
+  .contact-btn.is-primary:hover:not(:disabled) {
+    @apply bg-zinc-700 dark:bg-zinc-300;
+  }
 }
-
-.footer-nav-link {
-  @apply hover:text-zinc-900 dark:hover:text-white transition-colors duration-200;
-}
-
-/* Interactive Social Grid */
-.socials-grid {
-  @apply grid grid-cols-2 gap-3 mt-6;
-}
-
-.social-card {
-  @apply flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 border border-zinc-200/20 dark:border-zinc-800/20 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-xs transition-all duration-200 select-none cursor-pointer;
-}
-
-.social-icon {
-  @apply w-4 h-4 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-200;
-}
-
-/* Timezone & Clock HUD Panel */
-.status-panel {
-  @apply mt-6 p-5 bg-zinc-50/50 dark:bg-zinc-900/30 border border-zinc-200/20 dark:border-zinc-800/20 rounded-2xl flex flex-col justify-between;
-}
-
-.status-header {
-  @apply flex items-center justify-between;
-}
-
-.clock-title {
-  @apply text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500;
-}
-
-.clock-display {
-  @apply text-base font-bold tracking-wider text-zinc-900 dark:text-zinc-50 font-mono mt-1;
-}
-
-.status-pulse-wrapper {
-  @apply flex items-center gap-2 mt-4 pt-4 border-t border-zinc-200/40 dark:border-zinc-800/40;
-}
-
-.pulse-dot-green {
-  @apply w-2 h-2 rounded-full bg-emerald-500 animate-pulse;
-}
-
-.pulse-dot-amber {
-  @apply w-2 h-2 rounded-full bg-amber-500 animate-pulse;
-}
-
-.status-pulse-label {
-  @apply text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400;
-}
-

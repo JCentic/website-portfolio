@@ -33,6 +33,8 @@ h1, h2, h3, h4, h5, h6 {
 .contact-panel-title {
   font-family: var(--font-pixel) !important;
   font-weight: 500 !important;
+  /* Pixelify Sans joins "fi" into a glyph that reads badly */
+  font-variant-ligatures: none;
 }
 
 /* Slowly floats the background dot pattern */
@@ -204,6 +206,22 @@ h1, h2, h3, h4, h5, h6 {
   height: 100%;
   background: transparent;
   pointer-events: none;
+  opacity: 0;
+}
+
+/* Glitch shows on hover only */
+@media (hover: hover) {
+  .hover-flicker:hover::before,
+  .hover-flicker:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-flicker::before,
+  .hover-flicker::after {
+    display: none;
+  }
 }
 
 .hover-flicker::before {
@@ -225,4 +243,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .dark .hover-flicker::after {
   text-shadow: 3px 0 rgba(0, 0, 0, 0.9);
+}
+
+/* Desktop: sidebar and content column sit together in the middle of the page */
+@media (min-width: 1024px) {
+  .site-content {
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-left: 200px;
+  }
+}
+
+/* Page fade-in, on first load and on each page change */
+.site-content > * {
+  animation: page-fade-in 0.4s ease-out both;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
