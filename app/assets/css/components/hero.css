@@ -10,7 +10,7 @@
 }
 
 .intro-head {
-  @apply flex flex-col sm:flex-row sm:items-center gap-6;
+  @apply flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left;
 }
 
 .intro-photo {
@@ -30,7 +30,7 @@
 }
 
 .intro-status {
-  @apply mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400;
+  @apply mt-2 flex items-center justify-center gap-2 sm:justify-start text-sm text-zinc-600 dark:text-zinc-400;
 }
 
 .intro-dot {
@@ -42,7 +42,7 @@
 }
 
 .intro-line {
-  @apply mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400;
+  @apply mt-8 text-center sm:text-left text-base leading-7 text-zinc-600 dark:text-zinc-400;
 }
 
 /* Contact links: a row split by thin lines, the whole cell is clickable */
