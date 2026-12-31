@@ -1,15 +1,21 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed } from 'vue'
 import { useTheme } from '~/composables/useTheme'
 
 const { isDark, toggleTheme } = useTheme()
-const activeSection = ref('home')
+const route = useRoute()
+const active = computed(() => {
+  if (route.path.startsWith('/projects')) return 'projects'
+  if (route.path.startsWith('/stack')) return 'stack'
+  if (route.path.startsWith('/contact')) return 'contact'
+  return 'home'
+})
 
 const links = [
-  { id: 'home', label: 'Home', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
-  { id: 'about', label: 'About', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
-  { id: 'projects', label: 'Projects', icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10' },
-  { id: 'contact', label: 'Contact', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' }
+  { id: 'home', label: 'Home', to: '/', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+  { id: 'projects', label: 'Projects', to: '/projects', icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10' },
+  { id: 'stack', label: 'Stack', to: '/stack', icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4' },
+  { id: 'contact', label: 'Contact', to: '/contact', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' }
 ]
 
 const themes = [
@@ -20,91 +26,24 @@ const themes = [
 const setTheme = (dark: boolean) => {
   if (dark !== isDark.value) toggleTheme()
 }
-
-const handleScroll = () => {
-  if (typeof window === 'undefined') return
-  
-  const sections = ['home', 'about', 'projects', 'contact']
-  const scrollPosition = window.scrollY + window.innerHeight / 3
-
-  for (const section of sections) {
-    const el = document.getElementById(section)
-    if (el) {
-      const top = el.offsetTop
-      const height = el.offsetHeight
-      if (scrollPosition >= top && scrollPosition < top + height) {
-        activeSection.value = section
-        break
-      }
-    }
-  }
-}
-
-onMounted(() => {
-  if (typeof window !== 'undefined') {
-    window.addEventListener('scroll', handleScroll)
-    handleScroll()
-  }
-})
-
-onUnmounted(() => {
-  if (typeof window !== 'undefined') {
-    window.removeEventListener('scroll', handleScroll)
-  }
-})
 </script>
 
 <template>
   <div>
     <!-- Mobile Bottom Navigation Bar -->
     <div class="nav-mobile-bottom">
-      <!-- Home Link -->
-      <a 
-        href="#home" 
-        class="nav-mobile-link" 
-        :class="{ 'is-active': activeSection === 'home' }"
-        aria-label="Home"
+      <NuxtLink
+        v-for="link in links"
+        :key="link.id"
+        :to="link.to"
+        class="nav-mobile-link"
+        :class="{ 'is-active': active === link.id }"
+        :aria-label="link.label"
       >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" :d="link.icon" />
         </svg>
-      </a>
-
-      <!-- About Link -->
-      <a 
-        href="#about" 
-        class="nav-mobile-link" 
-        :class="{ 'is-active': activeSection === 'about' }"
-        aria-label="About Me"
-      >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-        </svg>
-      </a>
-
-      <!-- Projects Link -->
-      <a 
-        href="#projects" 
-        class="nav-mobile-link" 
-        :class="{ 'is-active': activeSection === 'projects' }"
-        aria-label="Projects"
-      >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-      </a>
-
-      <!-- Contact Link -->
-      <a 
-        href="#contact" 
-        class="nav-mobile-link" 
-        :class="{ 'is-active': activeSection === 'contact' }"
-        aria-label="Contact"
-      >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      </a>
+      </NuxtLink>
 
       <div class="nav-mobile-divider"></div>
 
@@ -126,22 +65,21 @@ onUnmounted(() => {
 
     <!-- Desktop sidebar, beside the content column -->
     <aside class="side">
-      <a href="#home" class="side-name hover-flicker" data-text="JCentic">JCentic</a>
+      <NuxtLink to="/" class="side-name hover-flicker" data-text="JCentic">JCentic</NuxtLink>
 
       <nav class="side-menu" aria-label="Sections">
-        <a
+        <NuxtLink
           v-for="link in links"
           :key="link.id"
-          :href="'#' + link.id"
+          :to="link.to"
           class="side-link"
-          :class="{ 'is-active': activeSection === link.id }"
-          :aria-current="activeSection === link.id ? 'location' : undefined"
+          :class="{ 'is-active': active === link.id }"
         >
           <svg class="side-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" :d="link.icon" />
           </svg>
           {{ link.label }}
-        </a>
+        </NuxtLink>
       </nav>
 
       <div class="side-theme" role="group" aria-label="Theme">

@@ -1,0 +1,48 @@
+<template>
+  <section class="projects is-page">
+    <div class="projects-column">
+
+      <div class="projects-sticky">
+        <NuxtLink to="/" class="projects-back">← Home</NuxtLink>
+        <h1 class="projects-heading">
+          <span class="projects-title hover-flicker" data-text="Projects">Projects</span>
+        </h1>
+
+        <div class="projects-tabs" role="group" aria-label="Project type">
+          <button
+            v-for="tab in tabs"
+            :key="tab.id"
+            type="button"
+            class="projects-tab"
+            :class="{ 'is-active': activeTab === tab.id }"
+            :aria-pressed="activeTab === tab.id"
+            @click="activeTab = tab.id"
+          >
+            {{ tab.label }} ({{ countOf(tab.id) }})
+          </button>
+        </div>
+      </div>
+
+      <ul class="projects-list">
+        <ProjectCard v-for="project in shown" :key="project.id" :project="project" detailed />
+      </ul>
+
+    </div>
+  </section>
+</template>
+
+<style scoped src="../assets/css/components/projects.css"></style>
+<script setup lang="ts">
+import { projects, type Project } from '~/data/projects'
+
+useHead({ title: 'Projects' })
+
+const tabs: { id: Project['category']; label: string }[] = [
+  { id: 'programming', label: 'Programming' },
+  { id: 'academic', label: 'Academic' }
+]
+
+const activeTab = ref<Project['category']>('programming')
+const shown = computed(() => projects.filter(p => p.category === activeTab.value))
+const countOf = (category: Project['category']) => projects.filter(p => p.category === category).length
+</script>

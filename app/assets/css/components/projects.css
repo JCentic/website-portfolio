@@ -45,8 +45,53 @@
   @apply mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400;
 }
 
+/* Projects page: one project per row, so every text block starts on the same line */
+.projects-list {
+  @apply mb-8 flex flex-col gap-3;
+}
+
+.projects-tabs {
+  @apply mb-4 inline-flex gap-1 rounded-lg border border-zinc-200 dark:border-zinc-800 p-1;
+}
+
+.projects-tab {
+  @apply min-h-11 cursor-pointer rounded-sm px-4 text-sm font-medium text-zinc-600 dark:text-zinc-400 transition-[background-color,color,transform] duration-150 ease-out;
+}
+
+.projects-tab.is-active {
+  @apply bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950;
+}
+
+.projects-tab:active {
+  transform: scale(0.97);
+}
+
+.projects-tab:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+.project-card.is-detailed {
+  @apply sm:flex-row sm:items-start sm:gap-4 sm:p-4;
+}
+
+.is-detailed .project-image {
+  @apply sm:w-60 sm:shrink-0 sm:rounded-sm sm:border;
+}
+
+.is-detailed .project-body {
+  @apply sm:p-0;
+}
+
+.project-year {
+  @apply mb-1 font-mono text-xs text-zinc-600 dark:text-zinc-400;
+}
+
 .project-tags {
-  @apply mt-3 font-mono text-xs leading-5 text-zinc-600 dark:text-zinc-400;
+  @apply mt-3 flex flex-wrap gap-1;
+}
+
+.project-tag {
+  @apply rounded-sm border border-zinc-200 dark:border-zinc-800 px-2 py-1 font-mono text-xs text-zinc-600 dark:text-zinc-400;
 }
 
 .project-links {
@@ -57,16 +102,7 @@
   @apply inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 dark:text-zinc-100 underline-offset-4;
 }
 
-.projects-toggle {
-  @apply inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-zinc-200 dark:border-zinc-800 px-4 text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-[border-color,transform] duration-150 ease-out;
-}
-
-.projects-toggle:active {
-  transform: scale(0.97);
-}
-
-.project-link:focus-visible,
-.projects-toggle:focus-visible {
+.project-link:focus-visible {
   @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
 }
 
@@ -74,8 +110,49 @@
   .project-link:hover {
     @apply underline;
   }
+}
 
-  .projects-toggle:hover {
-    @apply border-zinc-900 dark:border-zinc-100;
+.projects.is-page {
+  @apply pt-10 pb-28 lg:pt-18 lg:pb-12;
+}
+
+.projects.is-page .projects-column {
+  @apply border-b-0 pt-0;
+}
+
+/* Stays at the top while the list scrolls. An ancestor with overflow hidden would break this. */
+.projects-sticky {
+  @apply sticky top-0 z-10 mb-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 pt-6 pb-4;
+}
+
+.projects-sticky .projects-tabs {
+  @apply mb-0;
+}
+
+.projects-more {
+  @apply inline-flex min-h-11 items-center font-mono text-sm text-zinc-900 dark:text-zinc-100 underline-offset-4;
+}
+
+.projects-more:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .projects-more:hover {
+    @apply underline;
+  }
+}
+
+.projects-back {
+  @apply inline-flex min-h-11 items-center font-mono text-sm text-zinc-900 dark:text-zinc-100 underline-offset-4;
+}
+
+.projects-back:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .projects-back:hover {
+    @apply underline;
   }
 }

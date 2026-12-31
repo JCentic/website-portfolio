@@ -64,3 +64,43 @@
 .quest-desc {
   @apply mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400;
 }
+
+.about.is-page {
+  @apply pt-4 pb-28 lg:pt-12 lg:pb-12;
+}
+
+.about.is-page .about-block {
+  @apply border-b-0;
+}
+
+.about-back {
+  @apply mb-4 flex w-fit;
+}
+
+.about-more {
+  @apply inline-flex min-h-11 items-center font-mono text-sm text-zinc-900 dark:text-zinc-100 underline-offset-4;
+}
+
+.about-more:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-more:hover {
+    @apply underline;
+  }
+}
+
+.about-back {
+  @apply inline-flex min-h-11 items-center font-mono text-sm text-zinc-900 dark:text-zinc-100 underline-offset-4;
+}
+
+.about-back:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-back:hover {
+    @apply underline;
+  }
+}

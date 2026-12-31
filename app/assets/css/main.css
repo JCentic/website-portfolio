@@ -251,3 +251,13 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 200px;
   }
 }
+
+/* Page fade-in, on first load and on each page change */
+.site-content > * {
+  animation: page-fade-in 0.4s ease-out both;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

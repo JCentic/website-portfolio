@@ -2,7 +2,7 @@
 
 /* Contact: same narrow column as the intro, see docs/design.md */
 .contact {
-  @apply px-6 pb-28 lg:pb-12;
+  @apply px-6 pt-4 pb-28 lg:pt-12 lg:pb-12;
 }
 
 .contact-column {
@@ -13,8 +13,18 @@
   @apply mb-6 flex items-baseline gap-3 text-xl text-zinc-900 dark:text-zinc-100;
 }
 
-.contact-number {
-  @apply font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400;
+.contact-back {
+  @apply mb-4 flex w-fit min-h-11 items-center font-mono text-sm text-zinc-900 dark:text-zinc-100 underline-offset-4;
+}
+
+.contact-back:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-back:hover {
+    @apply underline;
+  }
 }
 
 .contact-intro {

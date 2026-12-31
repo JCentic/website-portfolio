@@ -2,10 +2,10 @@
   <section id="contact" class="contact">
     <div class="contact-column">
 
-      <h2 class="contact-heading">
-        <span class="contact-number" aria-hidden="true">04</span>
+      <NuxtLink to="/" class="contact-back">← Home</NuxtLink>
+      <h1 class="contact-heading">
         <span class="contact-title hover-flicker" data-text="Get in touch">Get in touch</span>
-      </h2>
+      </h1>
 
       <p class="contact-intro">
         Have a quest proposal, a job opening, or want to collaborate? Send a message here, or email
