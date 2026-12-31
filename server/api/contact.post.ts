@@ -92,7 +92,17 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  // 3. Fallback: Local logging (for development testing when credentials are not configured)
+  // 3. No email service: fail loudly on the live site so no message is silently lost
+  if (!import.meta.dev) {
+    console.error('Contact form: set FORMSPREE_URL or WEB3FORMS_ACCESS_KEY')
+    throw createError({
+      statusCode: 503,
+      statusMessage: 'Service Unavailable',
+      data: { message: 'The form is unavailable right now. Please email me directly instead.' }
+    })
+  }
+
+  // Local development only: log the message instead of sending it
   console.log('--- [Contact Form Submission] ---')
   console.log(`Timestamp: ${new Date().toISOString()}`)
   console.log(`Name:      ${name}`)
