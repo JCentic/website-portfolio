@@ -34,12 +34,25 @@
         Davao del Norte, open to freelance work and internships.
       </p>
 
-      <div class="intro-links">
-        <a href="mailto:jpaquinol44@gmail.com" class="intro-btn is-primary">Email me</a>
-        <a href="https://github.com/JCentic" target="_blank" rel="noopener noreferrer" class="intro-btn">
-          GitHub ↗
-        </a>
-      </div>
+      <ul class="intro-links">
+        <li v-for="link in links" :key="link.title" class="intro-item">
+          <a
+            :href="link.href"
+            :target="link.external ? '_blank' : undefined"
+            :rel="link.external ? 'noopener noreferrer' : undefined"
+            class="intro-link"
+          >
+            <svg class="intro-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" :d="link.icon" />
+            </svg>
+            <span class="intro-link-text">
+              <span class="intro-link-title">{{ link.title }}</span>
+              <span class="intro-link-detail">{{ link.detail }}</span>
+            </span>
+            <span class="intro-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
@@ -47,6 +60,11 @@
 <style scoped src="../assets/css/components/hero.css"></style>
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+
+const links = [
+  { title: 'Email me', detail: 'jpaquinol44@gmail.com', href: 'mailto:jpaquinol44@gmail.com', external: false, icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
+  { title: 'GitHub', detail: 'github.com/JCentic', href: 'https://github.com/JCentic', external: true, icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4' }
+]
 
 // null until the browser has checked the time, so the server never guesses
 const isOnline = ref<boolean | null>(null)
