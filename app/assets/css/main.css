@@ -204,6 +204,22 @@ h1, h2, h3, h4, h5, h6 {
   height: 100%;
   background: transparent;
   pointer-events: none;
+  opacity: 0;
+}
+
+/* Glitch shows on hover only */
+@media (hover: hover) {
+  .hover-flicker:hover::before,
+  .hover-flicker:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-flicker::before,
+  .hover-flicker::after {
+    display: none;
+  }
 }
 
 .hover-flicker::before {

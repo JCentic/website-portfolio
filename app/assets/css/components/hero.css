@@ -1,112 +1,76 @@
 @reference "../main.css";
 
-.hero-section {
-  @apply relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center overflow-hidden px-4 py-28 text-center;
+/* Intro: one narrow column, see docs/design.md */
+.intro {
+  @apply px-6 pt-16 sm:pt-24;
 }
 
-.hero-background-grid {
-  @apply absolute inset-0 bg-dot-grid animate-grid-pan -z-20;
+.intro-column {
+  @apply mx-auto max-w-3xl border-b border-zinc-200 dark:border-zinc-800 pb-12;
 }
 
-.hero-fade-overlay {
-  @apply absolute inset-0 bg-linear-to-b from-white via-transparent to-white dark:from-zinc-950 dark:via-transparent dark:to-zinc-950 -z-10 pointer-events-none;
+.intro-head {
+  @apply flex flex-col sm:flex-row sm:items-center gap-6;
 }
 
-.hero-orbs-container {
-  @apply absolute inset-0 overflow-hidden -z-10 pointer-events-none;
+.intro-photo {
+  @apply w-36 h-36 shrink-0 rounded-lg object-cover object-[65%_50%] border border-zinc-200 dark:border-zinc-800;
 }
 
-.hero-orb-1 {
-  @apply absolute top-[20%] left-[10%] w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-zinc-300/10 dark:bg-white/5 blur-[80px] sm:blur-[120px];
-  animation: pulse 8s ease-in-out infinite;
+.intro-name {
+  @apply text-[28px] sm:text-[40px] leading-tight text-zinc-900 dark:text-zinc-100;
 }
 
-.hero-orb-2 {
-  @apply absolute top-[40%] right-[10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-zinc-400/10 dark:bg-zinc-300/5 blur-[70px] sm:blur-[100px];
-  animation: pulse 12s ease-in-out infinite;
+.intro-role {
+  @apply mt-2 text-sm text-zinc-600 dark:text-zinc-400;
 }
 
-.hero-content-wrapper {
-  @apply max-w-4xl mx-auto flex flex-col items-center mb-12;
+.intro-role-value {
+  @apply font-mono font-medium text-zinc-900 dark:text-zinc-100;
 }
 
-.hire-tag {
-  @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-900/60 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800/80 backdrop-blur-md mb-8 hover:scale-[1.02] transition-transform duration-300;
+.intro-status {
+  @apply mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400;
 }
 
-.hire-ping {
-  @apply relative flex h-2 w-2;
+.intro-dot {
+  @apply w-2 h-2 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600;
 }
 
-.hire-ping-animation {
-  @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75;
+.intro-dot.is-online {
+  @apply bg-emerald-500;
 }
 
-.hire-ping-dot {
-  @apply relative inline-flex rounded-full h-2 w-2 bg-emerald-500;
+.intro-line {
+  @apply mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400;
 }
 
-.hero-title {
-  @apply text-4xl sm:text-6xl md:text-8xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.05] transition-colors duration-300;
+.intro-links {
+  @apply mt-6 flex flex-wrap gap-3;
 }
 
-.hero-title-gradient {
-  @apply bg-linear-to-r from-zinc-900 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-300 dark:to-zinc-500 bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(255,255,255,0.05)];
+.intro-btn {
+  @apply inline-flex min-h-11 items-center rounded-sm border border-zinc-200 dark:border-zinc-800 px-4 text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-[background-color,border-color,transform] duration-150 ease-out;
 }
 
-.hero-subtitle {
-  @apply text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mt-8 leading-relaxed transition-colors duration-300;
+.intro-btn:active {
+  transform: scale(0.97);
 }
 
-.hero-cta-container {
-  @apply flex flex-col sm:flex-row items-center justify-center gap-4 mt-12 w-full sm:w-auto;
+.intro-btn:focus-visible {
+  @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
 }
 
-.hero-btn-primary {
-  @apply relative w-full sm:w-auto px-8 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold shadow-lg shadow-zinc-500/10 hover:shadow-zinc-500/20 dark:shadow-white/5 dark:hover:shadow-white/10 hover:scale-[1.02] transition-all duration-300 active:scale-98 flex items-center justify-center gap-2;
+.intro-btn.is-primary {
+  @apply border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950;
 }
 
-.hero-btn-secondary {
-  @apply w-full sm:w-auto px-8 py-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-900/60 hover:text-black dark:hover:text-white hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-300 active:scale-98 flex items-center justify-center;
-}
-
-.hero-wave-wrapper {
-  @apply absolute bottom-0 left-0 w-full overflow-hidden leading-none translate-y-px select-none pointer-events-none;
-}
-
-.hero-wave-svg {
-  @apply relative block w-full h-[40px] sm:h-[80px];
-}
-
-.hero-wave-path {
-  @apply fill-zinc-100 dark:fill-zinc-900 transition-colors duration-300;
-}
-
-.hero-role-value {
-  display: inline-block;
-  @apply font-mono font-bold text-zinc-900 dark:text-zinc-50 transition-colors duration-200 border-b border-dashed border-zinc-400 dark:border-zinc-600 px-1;
-}
-
-.hero-role-value.glitch-active {
-  animation: role-glitch 0.25s steps(2) infinite;
-  @apply text-zinc-500 dark:text-zinc-400 border-zinc-500 dark:border-zinc-400;
-  text-shadow: 1px 0 rgba(0,0,0,0.2), -1px 0 rgba(255,255,255,0.4);
-}
-
-.dark .hero-role-value.glitch-active {
-  text-shadow: 1px 0 rgba(255,255,255,0.2), -1px 0 rgba(0,0,0,0.5);
-}
-
-@keyframes role-glitch {
-  0% {
-    transform: translate(1px, -0.5px) skewX(-4deg);
-    letter-spacing: 0.5px;
+@media (hover: hover) and (pointer: fine) {
+  .intro-btn:hover {
+    @apply border-zinc-900 dark:border-zinc-100;
   }
-  50% {
-    transform: translate(-1px, 0.5px) skewX(4deg);
-    letter-spacing: -0.5px;
-  }
-  100% {
-    transform: translate(0, 0) skewX(0deg);
+
+  .intro-btn.is-primary:hover {
+    @apply bg-zinc-700 dark:bg-zinc-300;
   }
 }

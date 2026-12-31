@@ -7,7 +7,7 @@
   @apply fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 p-1.5 bg-zinc-100/95 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200/60 dark:border-zinc-800/60 rounded-full shadow-lg transition-colors duration-300 max-w-[90vw] w-max;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-mobile-bottom {
     display: none !important;
   }
@@ -38,7 +38,7 @@
   display: none !important;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-side-floating {
     display: flex !important;
   }
