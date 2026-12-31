@@ -9,6 +9,20 @@ export interface Certification {
 // Add real certifications here; the page lists them automatically
 export const certifications: Certification[] = [
   {
+    name: 'Python Essentials 1',
+    issuer: 'Cisco',
+    date: 'Dec 2026',
+    image: 'https://images.credly.com/images/68c0b94d-f6ac-40b1-a0e0-921439eb092e/image.png',
+    verifyUrl: 'https://www.credly.com/badges/c9488260-446f-4a55-a01f-d77b9303c969/public_url'
+  },
+  {
+    name: 'AI Fundamentals: Foundations for Understanding AI',
+    issuer: 'Cisco',
+    date: 'Dec 2026',
+    image: 'https://images.credly.com/images/fa29f782-3029-44f9-9fb1-631c3278a68a/blob',
+    verifyUrl: 'https://www.credly.com/badges/71bbbcd5-6d3c-4f3c-9682-911b228c9650/public_url'
+  },
+  {
     name: 'Ethical Hacker',
     issuer: 'Cisco',
     date: 'Dec 2026',
