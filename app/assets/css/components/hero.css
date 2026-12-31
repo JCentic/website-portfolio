@@ -14,7 +14,28 @@
 }
 
 .intro-photo {
-  @apply w-36 h-36 shrink-0 rounded-lg object-cover object-[65%_50%] border border-zinc-200 dark:border-zinc-800;
+  @apply relative w-44 h-44 shrink-0 select-none;
+}
+
+/* Both layers fade to transparent on every side, so the page colour shows through in any theme */
+.intro-photo-soft,
+.intro-photo-sharp {
+  @apply absolute inset-0 h-full w-full object-cover;
+  mask-image:
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) var(--fade-mid), #000 var(--fade-end), #000 calc(100% - var(--fade-end)), rgb(0 0 0 / 0.5) calc(100% - var(--fade-mid)), transparent),
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.5) var(--fade-mid), #000 var(--fade-end), #000 calc(100% - var(--fade-end)), rgb(0 0 0 / 0.5) calc(100% - var(--fade-mid)), transparent);
+  mask-composite: intersect;
+}
+
+.intro-photo-soft {
+  --fade-mid: 8%;
+  --fade-end: 21%;
+  filter: blur(7px);
+}
+
+.intro-photo-sharp {
+  --fade-mid: 17%;
+  --fade-end: 33%;
 }
 
 .intro-name {

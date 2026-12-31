@@ -2,13 +2,11 @@
   <section id="home" class="intro">
     <div class="intro-column">
       <div class="intro-head">
-        <img
-          src="/images/avatar.png"
-          alt="Joseph Claire L. Paquinol"
-          width="144"
-          height="144"
-          class="intro-photo"
-        />
+        <!-- A blurred copy sits behind the sharp one, so the edges soften before they fade out -->
+        <div class="intro-photo">
+          <img src="/images/avatar.png" alt="" aria-hidden="true" width="176" height="176" class="intro-photo-soft" />
+          <img src="/images/avatar.png" alt="Joseph Claire L. Paquinol" width="176" height="176" class="intro-photo-sharp" />
+        </div>
 
         <div>
           <h1 class="hero-title intro-name">
