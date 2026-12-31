@@ -30,7 +30,7 @@
       </div>
 
       <p class="intro-line">
-        I build modern web applications. I'm a 4th year BSIT student at DNSC in
+        I build the backends of web and mobile applications. I'm a 4th year BSIT student at DNSC in
         Davao del Norte, open to freelance work and internships.
       </p>
 

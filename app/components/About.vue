@@ -9,10 +9,10 @@
         </h2>
 
         <p class="about-text">
-          I am a BSIT student and freelance junior developer focused on building clean,
-          responsive, and functional websites, web apps, and software solutions for both
-          mobile and desktop platforms. I mainly create responsive interfaces,
-          interactive dashboards, and management systems.
+          I am a BSIT student and freelance junior developer focused on backend
+          development. I build the APIs, databases, and server-side logic behind web
+          and mobile applications, and I can put together the interface when a project
+          needs it.
         </p>
         <p class="about-text">
           I also set up and manage databases, help plan how systems are structured, find
