@@ -2,10 +2,9 @@
   <section id="home" class="intro">
     <div class="intro-column">
       <div class="intro-head">
-        <!-- A blurred copy sits behind the sharp one, so the edges soften before they fade out -->
+        <!-- The soft edges are part of the picture itself, see scripts/fade-photo.ps1 -->
         <div class="intro-photo">
-          <img src="/images/avatar.png" alt="" aria-hidden="true" width="288" height="288" class="intro-photo-soft" />
-          <img src="/images/avatar.png" alt="Joseph Claire L. Paquinol" width="288" height="288" class="intro-photo-sharp" />
+          <img src="/images/avatar-faded.webp" alt="Joseph Claire L. Paquinol" width="288" height="288" fetchpriority="high" class="intro-photo-image" />
         </div>
 
         <div class="intro-text">
