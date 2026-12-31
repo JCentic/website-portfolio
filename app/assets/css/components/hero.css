@@ -17,25 +17,8 @@
   @apply relative w-64 h-64 sm:w-72 sm:h-72 shrink-0 select-none;
 }
 
-/* Both layers fade to transparent on every side, so the page colour shows through in any theme */
-.intro-photo-soft,
-.intro-photo-sharp {
-  @apply absolute inset-0 h-full w-full object-cover;
-  mask-image:
-    linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) var(--fade-mid), #000 var(--fade-end), #000 calc(100% - var(--fade-end)), rgb(0 0 0 / 0.5) calc(100% - var(--fade-mid)), transparent),
-    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.5) var(--fade-mid), #000 var(--fade-end), #000 calc(100% - var(--fade-end)), rgb(0 0 0 / 0.5) calc(100% - var(--fade-mid)), transparent);
-  mask-composite: intersect;
-}
-
-.intro-photo-soft {
-  --fade-mid: 8%;
-  --fade-end: 21%;
-  filter: blur(7px);
-}
-
-.intro-photo-sharp {
-  --fade-mid: 17%;
-  --fade-end: 33%;
+.intro-photo-image {
+  @apply h-full w-full object-cover;
 }
 
 .intro-text {

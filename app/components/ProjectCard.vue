@@ -5,6 +5,17 @@
       <span v-else class="showcase-image showcase-placeholder">Image coming soon</span>
       <span class="showcase-title">{{ project.title }}</span>
     </button>
+
+    <!-- A first-visit tip, drawn on the card itself so it moves with the page -->
+    <Transition name="hint">
+      <div v-if="hint">
+        <div class="hint-spot" aria-hidden="true"></div>
+        <div class="hint-note" role="status">
+          <p class="hint-text">Tap a card to see the project's full details.</p>
+          <button type="button" class="hint-close">Got it</button>
+        </div>
+      </div>
+    </Transition>
   </li>
 </template>
 
@@ -12,7 +23,7 @@
 <script setup lang="ts">
 import type { Project } from '~/data/projects'
 
-defineProps<{ project: Project }>()
+defineProps<{ project: Project; hint?: boolean }>()
 
 // The card itself is sent along, so the details can grow out of it
 const emit = defineEmits<{ open: [card: HTMLElement] }>()
