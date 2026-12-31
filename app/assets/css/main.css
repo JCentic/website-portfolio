@@ -263,3 +263,17 @@ h1, h2, h3, h4, h5, h6 {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Opening animation, played by composables/useIntro.ts.
+   Until it starts, the page stays hidden so nothing flashes in early. If the script never runs,
+   the content shows by itself after 2.5s. app.vue drops .is-intro on the first navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro:not(.intro-ready) :is(.site-content, .side, .nav-mobile-bottom) {
+    animation: page-fade-in 0.2s ease-out 2.5s both;
+  }
+}
+
+/* The intro animates the blocks itself, so the whole page does not also fade */
+.is-intro .site-content > * {
+  animation: none;
+}
